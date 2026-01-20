@@ -1,0 +1,134 @@
+.content {
+    padding: 30px;
+}
+
+.card-form {
+    background: #111;
+    max-width: 480px;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 15px 35px rgba(0,0,0,.45);
+}
+
+.card-form h3 {
+    margin-bottom: 5px;
+    font-size: 22px;
+}
+
+.card-form .sub {
+    font-size: 14px;
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: #1f1f1f;
+    color: #fff;
+}
+
+.input-group input:focus {
+    outline: 2px solid #f5c542;
+}
+
+.btn {
+    width: 100%;
+    padding: 13px;
+    background: #f5c542;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #e0b838;
+}
+
+.alert {
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.alert.erro {
+    background: #3a0f0f;
+    color: #ffb3b3;
+}
+
+.alert.sucesso {
+    background: #0f3a1a;
+    color: #a7f3c6;
+}
+/* ===== CORES DE TEXTO ===== */
+
+.card-form,
+.card-form h3,
+.card-form label,
+.card-form p,
+.card-form input {
+    color: #fff;
+}
+
+.card-form .sub {
+    color: #ccc;
+}
+
+.input-group input::placeholder {
+    color: #888;
+}
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 40px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    user-select: none;
+    font-size: 18px;
+    opacity: 0.7;
+}
+
+.toggle-password:hover {
+    opacity: 1;
+}
+.senha-box {
+    position: relative;
+}
+
+.senha-box input {
+    width: 100%;
+    padding-right: 40px;
+}
+
+.senha-box .toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    user-select: none;
+    font-size: 18px;
+}
+
