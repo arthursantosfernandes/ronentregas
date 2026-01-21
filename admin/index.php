@@ -6,16 +6,10 @@ function soNumeros($txt) {
   return preg_replace('/\D+/', '', $txt ?? '');
 }
 
-/* ===============================
-   Filtro por zona (GET)
-================================ */
 $zonasValidas = ["Zona Sul", "Zona Leste", "Zona Oeste", "Zona Norte", "Centro"];
 $filtroZona = trim($_GET["zona"] ?? "");
 $usarFiltro = ($filtroZona !== "" && in_array($filtroZona, $zonasValidas, true));
 
-/* ===============================
-   Busca caminhoneiros (com/sem filtro)
-================================ */
 if ($usarFiltro) {
   $sql = "SELECT id, nome, email, telefone, tipo_caminhao, zona, municipio, especificacoes_carga, data_cadastro
           FROM caminhoneiros
@@ -60,6 +54,7 @@ if ($usarFiltro) {
     .filters a:hover { background:#eee; }
     .hint { font-size:13px; color:#555; margin-bottom:10px; }
     .spec { max-width: 360px; white-space: normal; }
+    .muted { color:#777; font-size: 12px; }
   </style>
 </head>
 <body>
@@ -82,11 +77,8 @@ if ($usarFiltro) {
     <div class="table-wrap">
       <h3 style="margin-bottom:6px;">Caminhoneiros cadastrados</h3>
 
-      <div class="hint">
-        Use o filtro por zona para encontrar caminhoneiros mais rápido.
-      </div>
+      <div class="hint">Use o filtro por zona para encontrar caminhoneiros mais rápido.</div>
 
-      <!-- FILTROS -->
       <form class="filters" method="GET" action="index.php">
         <select name="zona">
           <option value="">Todas as zonas</option>
@@ -122,10 +114,10 @@ if ($usarFiltro) {
           <?php while ($c = mysqli_fetch_assoc($res)): ?>
             <?php
               $tel = soNumeros($c["telefone"] ?? "");
-              $telWpp = ($tel !== "" && substr($tel, 0, 2) === "55") ? $tel : ("55" . $tel);
+              $telWpp = ($tel !== "" && substr($tel, 0, 2) === "55") ? $tel : (($tel !== "") ? ("55" . $tel) : "");
 
               $msg = "Olá " . ($c["nome"] ?? "") . ", aqui é da Ron Entregas. Vimos seu cadastro e temos oportunidades de frete.";
-              $linkWpp = "https://wa.me/" . $telWpp . "?text=" . urlencode($msg);
+              $linkWpp = ($telWpp !== "") ? ("https://wa.me/" . $telWpp . "?text=" . urlencode($msg)) : "#";
 
               $to = $c["email"] ?? "";
               $subject = "Contato - Ron Entregas";
@@ -149,8 +141,12 @@ if ($usarFiltro) {
               <td class="spec"><?= nl2br(htmlspecialchars($c["especificacoes_carga"] ?? "")) ?></td>
               <td><?= htmlspecialchars($c["data_cadastro"] ?? "") ?></td>
               <td class="actions">
-                <a class="wpp" href="<?= htmlspecialchars($linkWpp) ?>" target="_blank">WhatsApp</a>
-                <a class="mail" href="<?= htmlspecialchars($linkGmail) ?>" target="_blank">Email</a>
+                <?php if ($telWpp !== ""): ?>
+                  <a class="wpp" href="<?= htmlspecialchars($linkWpp) ?>" target="_blank" rel="noopener">WhatsApp</a>
+                <?php else: ?>
+                  <span class="muted">Sem WhatsApp</span>
+                <?php endif; ?>
+                <a class="mail" href="<?= htmlspecialchars($linkGmail) ?>" target="_blank" rel="noopener">Email</a>
               </td>
             </tr>
           <?php endwhile; ?>

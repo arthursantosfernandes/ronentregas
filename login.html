@@ -4,19 +4,47 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login - Ron Entregas</title>
-  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- padrão certo -->
+  <link rel="stylesheet" href="css/login.css">
+
+  <style>
+    .link-extra { margin-top: 12px; font-size: 14px; }
+    .link-extra a { color:#ff6600; font-weight:700; text-decoration:none; }
+    .link-extra a:hover { text-decoration: underline; }
+  </style>
 </head>
-<body class="login-page">
-  <div class="login-container">
-    <h2>Entrar</h2>
-    <form id="loginForm">
-      <input type="email" id="emailLogin" placeholder="E-mail" required>
-      <input type="password" id="senhaLogin" placeholder="Senha" required>
-      <button type="submit" class="btn">Entrar</button>
-      <p class="register-text">Não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
+<body>
+
+<div class="login-wrapper">
+  <div class="login-box">
+    <h2>Bem-vindo</h2>
+    <p>Faça login para continuar</p>
+
+    <div id="msg" class="msg"></div>
+
+    <!-- IMPORTANTE: action vai para php/login.php -->
+    <form id="loginForm" action="php/login.php" method="POST">
+
+      <!-- hidden para redirecionar após login -->
+      <input type="hidden" id="redir" name="redir" value="">
+
+      <input type="email" name="email" placeholder="E-mail" required>
+      <input type="password" name="senha" placeholder="Senha" required>
+
+      <button type="submit" id="btnLogin">Entrar</button>
+
+      <div class="link-extra">
+        Não tem conta? <a href="cadastro.html">Cadastre-se</a>
+      </div>
+
+      <div class="link-extra">
+        <a href="index.php">← Voltar ao site</a>
+      </div>
     </form>
   </div>
+</div>
 
-  <script src="js/script.js"></script>
+<script src="js/login.js"></script>
 </body>
 </html>
